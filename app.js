@@ -96,3 +96,37 @@ app.post('/view-installation-team-details', async (req, res) => {
     const installationTeams = await InstallationTeamDetails.find();
     res.json(installationTeams);
 })
+
+
+// Payment Details
+
+const PaymentDetails = mongoose.model('PaymentDetails', new mongoose.Schema(
+    {
+        bookingId: String,
+        paymentId: String,
+        customerName: String,
+        totalAmount: String,
+        balanceAmount: Number,
+        paymentMethod: Number,
+        paymentStatus: String,
+        paymentDate: String,
+        TransactionRefNumber: String,
+        expectedCompletionDate: String
+    }
+));
+
+app.post('/add-payment-details', async (req, res) => {
+    await PaymentDetails.create(req.body);
+    res.json({ 'status': 'success' });
+})
+
+app.post('/view-payment-details', async (req, res) => {
+    const payments = await PaymentDetails.find();
+    res.json(payments);
+})
+
+// Listen
+
+app.listen(3000, () => {
+    console.log('Server is running on port 3000');
+})

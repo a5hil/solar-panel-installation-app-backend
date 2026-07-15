@@ -15,3 +15,30 @@ mongoose.connect('mongodb://ashil:Superman1275@ac-gawvbv0-shard-00-00.pzyiuyr.mo
         console.error('Error connecting to MongoDB:', error);
     }
 )
+
+// Customer Details
+
+const CustomerDetails = mongoose.model('CustomerDetails', new mongoose.Schema(
+    {
+        bookingId: String,
+        customerName: String,
+        email: String,
+        phoneNumber: String,
+        alternatePhoneNumber: Number,
+        address: String,
+        city: String,
+        state: String,
+        pincode: Number,
+        propertyType: String,
+    }
+));
+
+app.post('/add-customer', async (req, res) => {
+    await CustomerDetails.create(req.body);
+    res.json({ 'status': 'success' });
+})
+
+app.post('/view-customers', async (req, res) => {
+    const customers = await CustomerDetails.find();
+    res.json(customers);
+})

@@ -42,3 +42,30 @@ app.post('/view-customers', async (req, res) => {
     const customers = await CustomerDetails.find();
     res.json(customers);
 })
+
+// Installation Details
+
+const InstallationDetails = mongoose.model('InstallationDetails', new mongoose.Schema(
+    {
+        bookingId: String,
+        roofArea: String,
+        roofType: String,
+        installationDate: String,
+        panelCapacity: Number,
+        noOfPanels: Number,
+        installationType: String,
+        estimatedCost: Number,
+        batteryBackup: String,
+        monthlyEnergyGeneration: Number
+    }
+));
+
+app.post('/add-installation-details', async (req, res) => {
+    await InstallationDetails.create(req.body);
+    res.json({ 'status': 'success' });
+})
+
+app.post('/view-installation-details', async (req, res) => {
+    const installations = await InstallationDetails.find();
+    res.json(installations);
+})

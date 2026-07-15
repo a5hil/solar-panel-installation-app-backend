@@ -69,3 +69,30 @@ app.post('/view-installation-details', async (req, res) => {
     const installations = await InstallationDetails.find();
     res.json(installations);
 })
+
+// Installation Team Details
+
+const InstallationTeamDetails = mongoose.model('InstallationTeamDetails', new mongoose.Schema(
+    {
+        bookingId: String,
+        technicianTeamId: String,
+        technicianTeamName: String,
+        teamLeaderName: String,
+        teamContactNumber: Number,
+        numberOfTechnicians: Number,
+        assignedVehicleNumber: String,
+        serviceZoneNumber: String,
+        installationStatus: String,
+        expectedCompletionDate: String
+    }
+));
+
+app.post('/add-installation-team-details', async (req, res) => {
+    await InstallationTeamDetails.create(req.body);
+    res.json({ 'status': 'success' });
+})
+
+app.post('/view-installation-team-details', async (req, res) => {
+    const installationTeams = await InstallationTeamDetails.find();
+    res.json(installationTeams);
+})

@@ -43,6 +43,20 @@ app.post('/view-customers', async (req, res) => {
     res.json(customers);
 })
 
+app.put('/update-customer-details', async (req, res) => {
+    await CustomerDetails.findOneAndUpdate(
+        { bookingId: req.body.bookingId },
+        req.body,
+        { new: true }
+    );
+    res.json({ status: 'success' });
+})
+
+app.delete('/delete-customer-details', async (req, res) => {
+    await CustomerDetails.findOneAndDelete({ bookingId: req.body.bookingId });
+    res.json({ status: 'success' });
+})
+
 // Installation Details
 
 const InstallationDetails = mongoose.model('InstallationDetails', new mongoose.Schema(
@@ -68,6 +82,20 @@ app.post('/add-installation-details', async (req, res) => {
 app.post('/view-installation-details', async (req, res) => {
     const installations = await InstallationDetails.find();
     res.json(installations);
+})
+
+app.put('/update-installation-details', async (req, res) => {
+    await InstallationDetails.findOneAndUpdate(
+        { bookingId: req.body.bookingId },
+        req.body,
+        { new: true }
+    );
+    res.json({ status: 'success' });
+})
+
+app.delete('/delete-installation-details', async (req, res) => {
+    await InstallationDetails.findOneAndDelete({ bookingId: req.body.bookingId });
+    res.json({ status: 'success' });
 })
 
 // Installation Team Details
@@ -97,6 +125,20 @@ app.post('/view-installation-team-details', async (req, res) => {
     res.json(installationTeams);
 })
 
+app.put('/update-installation-team-details', async (req, res) => {
+    await InstallationTeamDetails.findOneAndUpdate(
+        { bookingId: req.body.bookingId },
+        req.body,
+        { new: true }
+    );
+    res.json({ status: 'success' });
+})
+
+app.delete('/delete-installation-team-details', async (req, res) => {
+    await InstallationTeamDetails.findOneAndDelete({ bookingId: req.body.bookingId });
+    res.json({ status: 'success' });
+})
+
 
 // Payment Details
 
@@ -123,6 +165,20 @@ app.post('/add-payment-details', async (req, res) => {
 app.post('/view-payment-details', async (req, res) => {
     const payments = await PaymentDetails.find();
     res.json(payments);
+})
+
+app.put('/update-payment-details', async (req, res) => {
+    const query = req.body.bookingId ? { bookingId: req.body.bookingId } : { paymentId: req.body.paymentId };
+
+    await PaymentDetails.findOneAndUpdate(query, req.body, { new: true });
+    res.json({ status: 'success' });
+})
+
+app.delete('/delete-payment-details', async (req, res) => {
+    const query = req.body.bookingId ? { bookingId: req.body.bookingId } : { paymentId: req.body.paymentId };
+
+    await PaymentDetails.findOneAndDelete(query);
+    res.json({ status: 'success' });
 })
 
 // Listen
